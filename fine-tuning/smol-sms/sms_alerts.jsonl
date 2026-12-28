@@ -1,0 +1,14 @@
+{"sms": "Debit of $45.20 at GRO MART on 15/03/2024. Balance $1,203.55.", "output": {"type": "debit", "amount": 45.2, "balance": 1203.55, "date": "2024-03-15"}}
+{"sms": "Credit of 1,250.00 received on 2024-03-16. New balance 2,453.55.", "output": {"type": "credit", "amount": 1250.0, "balance": 2453.55, "date": "2024-03-16"}}
+{"sms": "Debit of $321.52 at CITY FUEL on 20/05/2024. Balance $222.55.", "output": {"type": "debit", "amount": 321.52, "balance": 222.55, "date": "2024-05-20"}}
+{"sms": "Debit of $115.49 at GRO MART on 12/12/2024. Balance $3,708.71.", "output": {"type": "debit", "amount": 115.49, "balance": 3708.71, "date": "2024-12-12"}}
+{"sms": "Debit of $297.29 at CITY FUEL on 17/02/2024. Balance $255.74.", "output": {"type": "debit", "amount": 297.29, "balance": 255.74, "date": "2024-02-17"}}
+{"sms": "Card payment 120.17 USD to CITY FUEL 14 Oct 2024. Avail bal 3,049.89.", "output": {"type": "debit", "amount": 120.17, "balance": 3049.89, "date": "2024-10-14"}}
+{"sms": "Card payment 359.43 USD to CITY FUEL 02 Aug 2024. Avail bal 3,536.49.", "output": {"type": "debit", "amount": 359.43, "balance": 3536.49, "date": "2024-08-02"}}
+{"sms": "Card payment 227.36 USD to CITY FUEL 04 Jan 2024. Avail bal 1,463.13.", "output": {"type": "debit", "amount": 227.36, "balance": 1463.13, "date": "2024-01-04"}}
+{"sms": "Credit of 350.58 received on 2024-03-20. New balance 1,767.23.", "output": {"type": "credit", "amount": 350.58, "balance": 1767.23, "date": "2024-03-20"}}
+{"sms": "Credit of 478.82 received on 2024-02-17. New balance 1,749.31.", "output": {"type": "credit", "amount": 478.82, "balance": 1749.31, "date": "2024-02-17"}}
+{"sms": "Credit of 52.87 received on 2024-11-05. New balance 4,252.72.", "output": {"type": "credit", "amount": 52.87, "balance": 4252.72, "date": "2024-11-05"}}
+{"sms": "Salary deposit 404.53 posted 01 Oct 2024. Balance 3,675.69 USD.", "output": {"type": "credit", "amount": 404.53, "balance": 3675.69, "date": "2024-10-01"}}
+{"sms": "Salary deposit 486.69 posted 09 Oct 2024. Balance 1,954.82 USD.", "output": {"type": "credit", "amount": 486.69, "balance": 1954.82, "date": "2024-10-09"}}
+{"sms": "Salary deposit 415.56 posted 04 Jul 2024. Balance 3,130.75 USD.", "output": {"type": "credit", "amount": 415.56, "balance": 3130.75, "date": "2024-07-04"}}
