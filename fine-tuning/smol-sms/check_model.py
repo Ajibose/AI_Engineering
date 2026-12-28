@@ -17,7 +17,7 @@ prompt = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_
 inputs = tokenizer(prompt, return_tensors="pt")
 
 with torch.no_grad():
-    output_ids = model.generate(**inputs, max_new_tokens=20, do_sample=False)
+    output_ids = model.generate(**inputs, max_new_tokens=5, do_sample=False)
 
 reply = tokenizer.decode(output_ids[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True)
 print(reply)
