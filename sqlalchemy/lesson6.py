@@ -40,7 +40,7 @@ with engine.begin() as conn:
     conn.execute(
         update(products)
         .where(products.c.id == 1)
-        .values(stock=products.c.stocks - 1)
+        .values(stock=products.c.stock - 1)
     )
 
     order_id = conn.execute(
