@@ -1,7 +1,7 @@
 from decimal import Decimal
 from datetime import datetime
 
-from sqlalchemy import Numeric, Text, CheckConstraint, DateTime, ForeignKey, func
+from sqlalchemy import Numeric, Text, CheckConstraint, DateTime, ForeignKey, func, UniqueConstraint
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 class Base(DeclarativeBase):
@@ -12,6 +12,7 @@ class Product(Base):
     __tablename__ = "products"
     __table_args__ = (
         CheckConstraint("stock >= 0", name="stock_not_negative"),
+        UniqueConstraint("name", name="unique_product_name"),
     )
 
     id: Mapped[int] = mapped_column(primary_key=True)
