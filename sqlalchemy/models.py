@@ -2,7 +2,7 @@ from decimal import Decimal
 from datetime import datetime
 
 from sqlalchemy import Numeric, Text, CheckConstraint, DateTime, ForeignKey, func
-from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 class Base(DeclarativeBase):
     pass
@@ -21,7 +21,7 @@ class Product(Base):
     def is_available(self):
         return self.stock > 0
 
-1/ 
+
 class Order(Base):
     __tablename__ = "orders"
 
@@ -34,3 +34,5 @@ class Order(Base):
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )
+
+    product: Mapped["Product"] = relationship()
