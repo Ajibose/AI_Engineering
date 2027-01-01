@@ -35,4 +35,8 @@ with Session(engine) as session:
     for order in orders:
         print(order.id, order.customer_phone, len(order.items))
 
+    # solved using selectinload, so sends 2 queries instead of 21, one for the orders and one for all order items for all orders
+    # query = select(Order).options(selectinload(Order.items))
+    # orders = session.scalars(query).all()
+
 print("queries sent:", queries)
