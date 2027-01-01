@@ -17,6 +17,7 @@ class Product(Base):
     stock: Mapped[int] = mapped_column(
         CheckConstraint("stock >= 0", name="stock_not_negative")
     )
+        orders: Mapped[list["Order"]] = relationship(back_populates="product")
 
     def is_available(self):
         return self.stock > 0
@@ -35,4 +36,4 @@ class Order(Base):
         DateTime(timezone=True), server_default=func.now()
     )
 
-    product: Mapped["Product"] = relationship()
+    product: Mapped["Product"] = relationship(back_populates="orders")
