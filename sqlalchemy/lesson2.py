@@ -22,7 +22,7 @@ with engine.connect() as conn:
         INSERT INTO products (name, price_naira, stock)
         VALUES ('Oraimo 20000mAh power bank', 18750.00, 37)
     """))
-
+    conn.commit()
     count = conn.execute(text("SELECT COUNT(*) FROM products")).scalar_one()
     print("inside:", count)
 
