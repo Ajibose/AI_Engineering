@@ -10,13 +10,14 @@ class Base(DeclarativeBase):
 
 class Product(Base):
     __tablename__ = "products"
+    __table_args__ = (
+        CheckConstraint("stock >= 0", name="stock_not_negative"),
+    )
 
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(Text)
     price_naira: Mapped[Decimal] = mapped_column(Numeric(10, 2))
-    stock: Mapped[int] = mapped_column(
-        CheckConstraint("stock >= 0", name="stock_not_negative")
-    )
+    stock: Mapped[int]
     #orders: Mapped[list["Order"]] = relationship(back_populates="product")
 
     def is_available(self):
@@ -36,14 +37,15 @@ class Order(Base):
 
 class OrderItem(Base):
     __tablename__ = "order_items"
+    __table_args__ = (
+        CheckConstraint("quantity >= 1", name="quantity_cannot_be_less_than_one"),
+    )
 
     id: Mapped[int] = mapped_column(primary_key=True)
     order_id: Mapped[int] = mapped_column(ForeignKey("orders.id"))
     product_id: Mapped[int] = mapped_column(ForeignKey("products.id"))
 
-    quantity: Mapped[int] = mapped_column(
-        CheckConstraint("quantity >= 1", name="quantity_cannot_be_less_than_one")
-    )
+    quantity: Mapped[int]
     unit_price_naira: Mapped[Decimal] = mapped_column(Numeric(10, 2))
 
     order: Mapped["Order"] = relationship(back_populates="items")

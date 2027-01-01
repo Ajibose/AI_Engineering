@@ -1,6 +1,15 @@
+import os
+
+from dotenv import load_dotenv
 from sqlalchemy import Column, Integer, MetaData, Numeric, Table, Text, create_engine
 
-engine = create_engine("postgresql+psycopg://store:store_dev@localhost:5434/store")
+load_dotenv()
+
+DATABASE_URL = os.environ["DATABASE_URL"]
+engine = create_engine(
+    "postgresql+psycopg://store:store_dev@localhost:5434/store",
+    echo=False,
+)
 metadata = MetaData()
 
 products = Table(
