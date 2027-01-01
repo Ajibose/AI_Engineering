@@ -18,6 +18,7 @@ class Product(Base):
     name: Mapped[str] = mapped_column(Text)
     price_naira: Mapped[Decimal] = mapped_column(Numeric(10, 2))
     stock: Mapped[int]
+    colour: Mapped[str]
     #orders: Mapped[list["Order"]] = relationship(back_populates="product")
 
     def is_available(self):
