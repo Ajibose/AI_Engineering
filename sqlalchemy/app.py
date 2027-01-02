@@ -5,8 +5,9 @@ from sqlalchemy.orm import Session, joinedload, selectinload
 from models import Order, OrderItem, Product
 from tables import engine
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from decimal import Decimal
+import time
 
 app = FastAPI()
 
@@ -15,6 +16,13 @@ class ProductOut(BaseModel):
     name: str
     price_naira: Decimal
     stock: int
+
+
+class OrderIn(BaseModel):
+    product_id: int
+    quantity: int = Field(ge=1)
+    phone: str
+
 
 def get_session():
     with Session(engine) as session:
@@ -49,3 +57,26 @@ def list_products(session: Session = Depends(get_session)):
     products = session.scalars(query).all()
 
     return products
+
+@app.post("/orders", status_code=201)
+def create_order(data: OrderIn, session: Session = Depends(get_session)):
+    # This makes multiple request at the sametimerace, lock the row during select
+    # product = session.get(Product, data.product_id)
+    product = session.get(Product, data.product_id, with_for_update=True)
+    if product is None:
+        raise HTTPException(status_code=404, detail="product not found")
+    if product.stock < data.quantity:
+        raise HTTPException(status_code=409, detail=f"only {product.stock} left")
+
+    time.sleep(6)  # to give time to test
+
+    product.stock = product.stock - data.quantity
+    order = Order(customer_phone=data.phone)
+    order.items.append(OrderItem(
+        product=product, quantity=data.quantity, unit_price_naira=product.price_naira
+    ))
+
+    session.add(order)
+    session.commit()
+
+    return {"order_id": order.id}
